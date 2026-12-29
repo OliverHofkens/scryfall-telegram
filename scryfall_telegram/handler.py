@@ -1,6 +1,6 @@
+import json
 from typing import cast
 
-import orjson
 import structlog
 
 from scryfall_telegram.callback import handle_callback_query
@@ -16,7 +16,7 @@ def handle_telegram_webhook(event, context):
     setup_logging()
     log.debug("got_update", data=event)
 
-    update = cast(TelegramUpdate, orjson.loads(event["body"]))
+    update = cast(TelegramUpdate, json.loads(event["body"]))
 
     if callback_query := update.get("callback_query"):
         log.debug("callback_query", query=callback_query)

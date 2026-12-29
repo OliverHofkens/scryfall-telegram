@@ -1,7 +1,7 @@
+import json
 from functools import lru_cache
 from typing import Dict, List, Optional
 
-import orjson
 import structlog
 from pyxdameraulevenshtein import damerau_levenshtein_distance
 
@@ -20,7 +20,7 @@ def search_cards(query: str, unique: Optional[str] = "cards") -> List[Card]:
 
     resp.raise_for_status()
 
-    body = orjson.loads(resp.content)
+    body = json.loads(resp.content)
     return body["data"]
 
 
@@ -33,7 +33,7 @@ def single_card(fuzzy_name: str, set_code: Optional[str] = None) -> Optional[Car
 
     resp.raise_for_status()
 
-    return orjson.loads(resp.content)
+    return json.loads(resp.content)
 
 
 @lru_cache(25)
@@ -45,7 +45,7 @@ def single_card_by_id(card_id: str) -> Optional[Card]:
 
     resp.raise_for_status()
 
-    return orjson.loads(resp.content)
+    return json.loads(resp.content)
 
 
 def single_card_image(fuzzy_name: str, set_code: Optional[str] = None) -> Optional[str]:
